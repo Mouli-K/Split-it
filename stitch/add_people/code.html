@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add People to Group - FinanceFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#047857",
+              "secondary-fixed": "#a1a1aa",
+              "on-surface": "#fafafa",
+              "surface-dim": "#0c0c0f",
+              "surface-bright": "#18181b",
+              "error": "#ef4444",
+              "secondary": "#71717a",
+              "on-error-container": "#fca5a5",
+              "secondary-fixed-dim": "#71717a",
+              "tertiary-fixed-dim": "#6ee7b7",
+              "tertiary-fixed": "#bbf7d0",
+              "on-secondary-container": "#a1a1aa",
+              "on-error": "#1a0000",
+              "primary-fixed-dim": "#c4b5fd",
+              "outline-variant": "#27272a",
+              "surface-container-lowest": "#09090b",
+              "surface-container": "#121215",
+              "on-surface-variant": "#a1a1aa",
+              "on-secondary": "#09090b",
+              "on-tertiary-container": "#bbf7d0",
+              "secondary-container": "#27272a",
+              "on-background": "#fafafa",
+              "on-tertiary": "#001a12",
+              "inverse-surface": "#fafafa",
+              "surface": "#0c0c0f",
+              "on-tertiary-fixed": "#003318",
+              "tertiary-container": "#065f46",
+              "on-primary-fixed-variant": "#5b21b6",
+              "primary-container": "#7c3aed",
+              "on-secondary-fixed": "#18181b",
+              "inverse-primary": "#5b21b6",
+              "error-container": "#3b1111",
+              "primary-fixed": "#ede9fe",
+              "on-primary-container": "#ede9fe",
+              "on-secondary-fixed-variant": "#3f3f46",
+              "surface-container-highest": "#1e1e22",
+              "background": "#09090b",
+              "surface-container-low": "#0f0f12",
+              "primary": "#a78bfa",
+              "inverse-on-surface": "#09090b",
+              "on-primary": "#0a0012",
+              "on-primary-fixed": "#2e1065",
+              "surface-variant": "#18181b",
+              "surface-tint": "#a78bfa",
+              "outline": "#52525b",
+              "tertiary": "#34d399",
+              "surface-container-high": "#18181b"
+            },
+            fontFamily: {
+              "headline": ["Geist"],
+              "body": ["Geist"],
+              "label": ["Geist"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-[#09090b] border-b border-[#27272a] flex justify-between items-center w-full px-4 h-16 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="text-[#a1a1aa] hover:bg-[#27272a] transition-colors p-2 rounded-lg active:scale-95 duration-100">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h1 class="font-geist tracking-tight font-bold text-[#fafafa] text-lg">Add to Group</h1>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-lg font-bold text-sm hover:opacity-90 active:scale-95 duration-100">
+            Done
+        </button>
+</header>
+<main class="max-w-2xl mx-auto p-4 space-y-8">
+<!-- Search Bar Section -->
+<section class="space-y-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Search name, email, or phone" type="text"/>
+</div>
+</section>
+<!-- Selected Pills (Active UI State) -->
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 bg-surface-container-highest border border-outline-variant rounded-full pl-1 pr-3 py-1 animate-in fade-in slide-in-from-left-2">
+<div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-[10px] font-bold">JD</div>
+<span class="text-xs font-medium">Jane Doe</span>
+<span class="material-symbols-outlined text-xs cursor-pointer hover:text-error">close</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-highest border border-outline-variant rounded-full pl-1 pr-3 py-1">
+<div class="w-6 h-6 rounded-full bg-tertiary-container flex items-center justify-center text-[10px] font-bold text-tertiary">MK</div>
+<span class="text-xs font-medium">Marcus Kane</span>
+<span class="material-symbols-outlined text-xs cursor-pointer hover:text-error">close</span>
+</div>
+</div>
+<!-- On Obsidian Finance Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-xs font-bold tracking-widest text-outline uppercase">On FinanceFlow</h2>
+<span class="text-[10px] bg-tertiary/10 text-tertiary px-2 py-0.5 rounded border border-tertiary/20">Sync Active</span>
+</div>
+<div class="grid grid-cols-1 gap-1">
+<!-- Contact Item 1 -->
+<label class="flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img class="w-12 h-12 rounded-lg bg-surface-container-highest" data-alt="User profile avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEoSJCbrGv2jwxpg1R036N9qan44F3LKIagBA5tMXH0asA25ZHB1FyhsKtxkrhOht4ADPLJNuUpUlUrYcn7X6wB1gDH5Ob6uPvqclRhNCRJwGcXtI9E5H_lmv9hC0pkjmk2HOWL56bxsKmZlRaWerZ9MugPggct0UxfoAAu-m5Ot__kCKMaJ8t3JK_IkiXHLFEbJvSyS1s3Qg9bLpAeuCYJKHIq0uLfS_Q1XhnxZTaeaofpxB-3JPZgLl2AEqPkvcl47ny_Rs0wVFL"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest border border-outline-variant p-0.5 rounded">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">google</span>
+</div>
+</div>
+<div>
+<p class="font-bold text-[#fafafa]">Sarah Jenkins</p>
+<p class="text-xs text-outline">@sara_j • Google Contact</p>
+</div>
+</div>
+<div class="relative flex items-center">
+<input class="peer hidden" type="checkbox"/>
+<div class="w-6 h-6 border-2 border-outline rounded-md flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary transition-all">
+<span class="material-symbols-outlined text-on-primary text-sm font-bold opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</div>
+</label>
+<!-- Contact Item 2 (Checked State) -->
+<label class="flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img class="w-12 h-12 rounded-lg bg-surface-container-highest" data-alt="User profile avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA19KDjYvNkCZMDhIUVehaZnYYV1t1jvbHYGKaKDODgaRunOkEE5sTV2MNxndACqlGWPPZWBa5LG3uvUftjxdh7hSb-DyBxyuYUj_eUwZXHBi018IIKCSRSCDeWjfhNZUgLi2MjWq0YIXuVDWcBX48lemj9rY0wr381LwwtOuW0j-jsZoIdReS-r_jy546KQL-GKvAPGO3b9Ssq7yiG_aLNp9GdzttxVfpCbeHnWt0oDQhQ_8i13HkE1c3MbcLASGhm1TdXmweWa8eL"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest border border-outline-variant p-0.5 rounded">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">google</span>
+</div>
+</div>
+<div>
+<p class="font-bold text-[#fafafa]">Jane Doe</p>
+<p class="text-xs text-outline">@janedoe • Recently active</p>
+</div>
+</div>
+<div class="relative flex items-center">
+<input checked="" class="peer hidden" type="checkbox"/>
+<div class="w-6 h-6 border-2 border-primary bg-primary rounded-md flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-on-primary text-sm font-bold">check</span>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Invite Section -->
+<section class="space-y-4">
+<h2 class="text-xs font-bold tracking-widest text-outline uppercase">Invite via Email/Phone</h2>
+<div class="grid grid-cols-1 gap-1">
+<!-- Invite Item -->
+<label class="flex items-center justify-between p-4 bg-surface-container-lowest border border-dashed border-outline-variant rounded-xl cursor-pointer hover:border-primary transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant group-hover:bg-primary/10 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">person_add</span>
+</div>
+<div>
+<p class="font-bold text-[#fafafa]">Invite a new person</p>
+<p class="text-xs text-outline">They'll get a link to join the group</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</label>
+<!-- Phone Contact -->
+<label class="flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center font-bold text-outline">
+                            AL
+                        </div>
+<div>
+<p class="font-bold text-[#fafafa]">Alex Lim</p>
+<p class="text-xs text-outline">+1 (555) 012-3456</p>
+</div>
+</div>
+<div class="relative flex items-center">
+<input class="peer hidden" type="checkbox"/>
+<div class="w-6 h-6 border-2 border-outline rounded-md flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary transition-all">
+<span class="material-symbols-outlined text-on-primary text-sm font-bold opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Ghost Section for Empty State / Load more hint -->
+<div class="py-8 flex flex-col items-center justify-center text-center space-y-2 opacity-50">
+<span class="material-symbols-outlined text-4xl text-outline">contacts</span>
+<p class="text-sm text-outline">More contacts will appear as you sync</p>
+</div>
+</main>
+<!-- BottomNavBar (Suppressed for focused task, but following JSON layout as shell reference if it were global) -->
+<!-- The prompt implies a focused "Add People" screen, but I will provide the shell for navigation context if required by system rules. 
+         However, the system rules say: "Automatic Suppression: You MUST exclude the navigation shell if the page intent is: Linear/Transactional... Task-Focused... Close or Back action". 
+         This is a Task-Focused "Close" action screen, so I suppress the BottomNavBar to prioritize the Canvas. -->
+<!-- Toast / Selection Counter (Custom for this Task) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md bg-surface-container-highest border border-primary/20 shadow-2xl rounded-2xl p-4 flex items-center justify-between z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
+<span class="font-black text-primary">2</span>
+</div>
+<div>
+<p class="text-sm font-bold">Selected</p>
+<p class="text-xs text-outline">Ready to add to group</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-xl font-bold hover:shadow-[0_0_20px_-5px_rgba(167,139,250,0.5)] active:scale-95 transition-all">
+            Continue
+        </button>
+</div>
+</body></html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/gh/vercel/geist-font@main/packages/next/dist/fonts/geist-sans/style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-container": "#bbf7d0",
+            "on-primary": "#0a0012",
+            "error-container": "#3b1111",
+            "tertiary-fixed-dim": "#6ee7b7",
+            "inverse-on-surface": "#09090b",
+            "on-tertiary-fixed": "#003318",
+            "secondary-fixed": "#a1a1aa",
+            "surface-container-highest": "#1e1e22",
+            "on-primary-fixed": "#2e1065",
+            "on-background": "#fafafa",
+            "tertiary": "#34d399",
+            "on-secondary-fixed": "#18181b",
+            "background": "#09090b",
+            "secondary": "#71717a",
+            "tertiary-fixed": "#bbf7d0",
+            "outline": "#52525b",
+            "outline-variant": "#27272a",
+            "on-error": "#1a0000",
+            "surface-bright": "#18181b",
+            "surface-container-low": "#0f0f12",
+            "inverse-surface": "#fafafa",
+            "surface-dim": "#0c0c0f",
+            "surface-tint": "#a78bfa",
+            "surface-container": "#121215",
+            "secondary-fixed-dim": "#71717a",
+            "primary-fixed": "#ede9fe",
+            "on-secondary": "#09090b",
+            "primary-fixed-dim": "#c4b5fd",
+            "primary-container": "#7c3aed",
+            "on-error-container": "#fca5a5",
+            "secondary-container": "#27272a",
+            "on-tertiary": "#001a12",
+            "on-surface-variant": "#a1a1aa",
+            "error": "#ef4444",
+            "on-primary-container": "#ede9fe",
+            "surface": "#0c0c0f",
+            "on-primary-fixed-variant": "#5b21b6",
+            "on-secondary-container": "#a1a1aa",
+            "tertiary-container": "#065f46",
+            "on-surface": "#fafafa",
+            "surface-container-lowest": "#09090b",
+            "inverse-primary": "#5b21b6",
+            "surface-variant": "#18181b",
+            "surface-container-high": "#18181b",
+            "primary": "#a78bfa",
+            "on-tertiary-fixed-variant": "#047857",
+            "on-secondary-fixed-variant": "#3f3f46"
+          },
+          fontFamily: {
+            "headline": ["Geist"],
+            "body": ["Geist"],
+            "label": ["Geist"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Geist', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar from Shared Components -->
+<header class="bg-[#09090b] flex items-center w-full px-4 h-16 border-b border-[#27272a] fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="text-[#a78bfa] hover:bg-[#18181b] transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-geist tracking-tight text-[#fafafa] font-bold text-xl">Settlement</h1>
+</div>
+</header>
+<main class="pt-24 pb-32 px-4 max-w-lg mx-auto min-h-screen">
+<!-- Profile & Amount Section -->
+<section class="flex flex-col items-center justify-center text-center space-y-6 py-8">
+<div class="relative">
+<div class="w-24 h-24 rounded-full border-2 border-outline-variant p-1">
+<img alt="Alex Rivera Profile" class="w-full h-full rounded-full object-cover" data-alt="Professional headshot of a smiling man named Alex Rivera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDGdLO5wO3KzucIoktD9y-MPAvDqWZWq9uLtCr1mj1LR0XzSaVHc5UB3ASNdjfeLPOvDWK8xVAN_2rKF2ALETuOtTZc9VIlvNNMIhhcycysoErBvQWE2IHCAHOm662AWTaVj_7RnPcTXoyx4_0BECb9R3hAQM0HZKDHITwgdO6iR-wD7DUIU0eeCBdORXpN3dFk20pVLrFNstxo2ctFJAAJJhzY6Z2Tl7iMTgbkt3aWzIEMaOOQzXXHnFMr8nT2ditQ99zNQzBf5U-"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-tertiary text-on-tertiary rounded-full p-1.5 border-4 border-background">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div>
+<p class="text-on-surface-variant text-sm font-medium tracking-wide">SETTLING WITH</p>
+<h2 class="text-2xl font-bold text-on-surface mt-1">Alex Rivera</h2>
+</div>
+<div class="space-y-1">
+<p class="text-on-surface-variant text-sm">Amount Owed</p>
+<div class="text-6xl font-extrabold tracking-tighter text-primary">₹142.50</div>
+</div>
+</section>
+<!-- Payment Type Toggle (Record vs Pay) -->
+<section class="mt-8">
+<div class="bg-surface-container rounded-xl p-1 flex border border-outline-variant">
+<button class="flex-1 py-3 px-4 rounded-lg bg-surface-container-highest text-on-surface font-bold text-sm transition-all shadow-lg">
+          Pay now
+        </button>
+<button class="flex-1 py-3 px-4 rounded-lg text-on-surface-variant font-medium text-sm hover:text-on-surface transition-colors">
+          Record as cash
+        </button>
+</div>
+</section>
+<!-- Payment Methods Grid -->
+<section class="mt-10 space-y-4">
+<h3 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest px-1">Payment Method</h3>
+<div class="grid grid-cols-1 gap-3">
+<!-- Venmo Option -->
+<button class="group flex items-center justify-between p-4 rounded-xl bg-surface-container border border-primary hover:bg-surface-container-high transition-all active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="text-left">
+<p class="font-bold text-on-surface">Venmo</p>
+<p class="text-xs text-on-surface-variant">@alex-rivera-92</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary font-bold" data-icon="check">check</span>
+</div>
+</button>
+<!-- Bank Transfer Option -->
+<button class="group flex items-center justify-between p-4 rounded-xl bg-surface-container-low border border-outline-variant hover:border-outline transition-all active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant group-hover:text-on-surface">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+<div class="text-left">
+<p class="font-bold text-on-surface">Bank Transfer</p>
+<p class="text-xs text-on-surface-variant">Instant • No fees</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full border border-outline-variant"></div>
+</button>
+<!-- Other/Cash Option -->
+<button class="group flex items-center justify-between p-4 rounded-xl bg-surface-container-low border border-outline-variant hover:border-outline transition-all active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant group-hover:text-on-surface">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<div class="text-left">
+<p class="font-bold text-on-surface">Cash or Other</p>
+<p class="text-xs text-on-surface-variant">Mark as paid externally</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full border border-outline-variant"></div>
+</button>
+</div>
+</section>
+<!-- Summary Details -->
+<section class="mt-8 border-t border-outline-variant pt-6 space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Service Fee</span>
+<span class="text-tertiary font-medium">Free</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Settlement Date</span>
+<span class="text-on-surface">Oct 24, 2023</span>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant p-4 z-50">
+<div class="max-w-lg mx-auto flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary h-14 rounded-xl font-bold text-lg flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.97] transition-all">
+        Confirm Settlement
+        <span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+<!-- BottomNavBar from Shared Components (Contextually active for Settings/Navigation if needed, but minimized here for focus) -->
+<nav class="hidden md:flex justify-around items-center h-16 bg-[#09090b] px-2 w-full mt-2">
+<div class="flex flex-col items-center justify-center text-[#a1a1aa] transition-colors">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-geist text-[12px] font-medium">Activity</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a1a1aa] transition-colors">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-geist text-[12px] font-medium">Groups</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a1a1aa] transition-colors">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-geist text-[12px] font-medium">Friends</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a1a1aa] transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-geist text-[12px] font-medium">Settings</span>
+</div>
+</nav>
+</div>
+</footer>
+<!-- Notification Overlay (Subtle) -->
+<div class="fixed top-20 right-4 max-w-[280px] bg-surface-container-high border border-outline-variant rounded-lg p-3 shadow-2xl flex items-start gap-3 pointer-events-none opacity-0 md:opacity-100 transition-opacity">
+<div class="bg-tertiary/10 p-2 rounded text-tertiary">
+<span class="material-symbols-outlined text-[20px]" data-icon="info">info</span>
+</div>
+<div class="text-xs">
+<p class="font-bold text-on-surface">Secure Settlement</p>
+<p class="text-on-surface-variant mt-0.5">Your payment data is encrypted with 256-bit protocols.</p>
+</div>
+</div>
+</body></html>

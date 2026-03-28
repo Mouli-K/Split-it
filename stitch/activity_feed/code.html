@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Activity Feed - Obsidian Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error": "#ef4444",
+              "primary-container": "#7c3aed",
+              "tertiary-fixed-dim": "#6ee7b7",
+              "background": "#09090b",
+              "tertiary-fixed": "#bbf7d0",
+              "surface-bright": "#18181b",
+              "on-tertiary-container": "#bbf7d0",
+              "surface-dim": "#0c0c0f",
+              "on-primary-container": "#ede9fe",
+              "on-surface-variant": "#a1a1aa",
+              "on-secondary-fixed-variant": "#3f3f46",
+              "on-background": "#fafafa",
+              "inverse-surface": "#fafafa",
+              "secondary-fixed-dim": "#71717a",
+              "secondary-container": "#27272a",
+              "on-error": "#1a0000",
+              "inverse-primary": "#5b21b6",
+              "on-tertiary-fixed-variant": "#047857",
+              "surface-container-low": "#0f0f12",
+              "outline-variant": "#27272a",
+              "on-error-container": "#fca5a5",
+              "on-tertiary": "#001a12",
+              "on-secondary-container": "#a1a1aa",
+              "secondary": "#71717a",
+              "secondary-fixed": "#a1a1aa",
+              "on-primary-fixed-variant": "#5b21b6",
+              "tertiary": "#34d399",
+              "on-tertiary-fixed": "#003318",
+              "surface-container-lowest": "#09090b",
+              "surface-container": "#121215",
+              "primary-fixed": "#ede9fe",
+              "on-primary": "#0a0012",
+              "on-primary-fixed": "#2e1065",
+              "on-surface": "#fafafa",
+              "tertiary-container": "#065f46",
+              "surface-variant": "#18181b",
+              "surface-container-highest": "#1e1e22",
+              "surface-container-high": "#18181b",
+              "on-secondary-fixed": "#18181b",
+              "surface-tint": "#a78bfa",
+              "primary": "#a78bfa",
+              "inverse-on-surface": "#09090b",
+              "outline": "#52525b",
+              "surface": "#0c0c0f",
+              "primary-fixed-dim": "#c4b5fd",
+              "on-secondary": "#09090b",
+              "error-container": "#3b1111"
+            },
+            fontFamily: {
+              "headline": ["Geist"],
+              "body": ["Geist"],
+              "label": ["Geist"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-zinc-950 border-b border-zinc-800 docked top-0 w-full sticky z-50">
+<div class="flex justify-between items-center px-4 h-16 w-full max-w-5xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-violet-400" data-icon="account_balance_wallet">account_balance_wallet</span>
+<h1 class="text-lg font-bold tracking-tighter text-zinc-50 font-geist">Obsidian Finance</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-zinc-900 rounded-full transition-colors">
+<span class="material-symbols-outlined text-zinc-400" data-icon="search">search</span>
+</button>
+<button class="p-2 hover:bg-zinc-900 rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-zinc-400" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-violet-400 rounded-full"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-3xl mx-auto px-4 py-6 space-y-8">
+<!-- Activity Section: Today -->
+<section class="space-y-4">
+<h2 class="text-xs font-bold uppercase tracking-widest text-zinc-500 px-1">Today</h2>
+<div class="grid gap-3">
+<!-- Activity Item 1 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl flex items-start gap-4 hover:bg-surface-container-high transition-all cursor-pointer group">
+<img alt="" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="User profile photo of a young man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlOjXBRDzAPePj-_EPhHAAa_I25rwN2UX0NI5XpxDnWWgqsgoWT2mBQ1vMkf4N1BDFVWlerOrta11pFLDm-df1JKDHQH-ddB9eu7hAoUyIGeXrAIu7mqERbqtjkI-kT0IUkruo-5jTvoS2kWqRYPVwmOVzKdwOUXTL8o9nAi-0mq9TzMYmZOIBqgaM72b2XF_cpb4_VL4VYP-0XlwTPQok9Cu8IHUgvkuSPY5hfdj_FBnVkGb7eq_n1ENuakWCYLpUjPE3c2YFdBlw"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm text-zinc-400 leading-snug">
+<span class="font-bold text-fafafa">Alex Rivera</span> added an expense in <span class="text-zinc-200">Tahoe Trip</span>
+</p>
+<span class="text-primary font-bold text-sm">+₹142.50</span>
+</div>
+<p class="text-xs text-zinc-500 mt-1">"Dinner at The Sage Room"</p>
+<div class="flex items-center gap-4 mt-3">
+<button class="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 hover:text-violet-400 transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="chat_bubble">chat_bubble</span>
+                                3 comments
+                            </button>
+<button class="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 hover:text-violet-400 transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="info">info</span>
+                                Details
+                            </button>
+</div>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl flex items-start gap-4 hover:bg-surface-container-high transition-all cursor-pointer">
+<img alt="" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="User profile photo of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ-_P-NQXU-RRv3Ihafdg9TJIYh6Vnqz-bMhix3VctOmt-5JdQTNKgmIwVlfjahjZsul3MqQjm9Onz7uzvYNTC25C7ZqN1knYwDpLpv0FuUcZpIvZggQnfOga0ARn3KpigwM6BI3fNdgmLQqY8NoH8-AI3jUuwX334ZCvBBlsk0AvBoIUShg5eJjNZpUIvUb8GEH14C9oh81iV4P5rnCeN-FSdwxB83VTp1Vu8dvB0v8wT6MT0m8yJu8glOfC4hJkkhhtlSanV5Gb1"/>
+<div class="flex-1 min-w-0">
+<p class="text-sm text-zinc-400 leading-snug">
+<span class="font-bold text-fafafa">Sarah Chen</span> settled up in <span class="text-zinc-200">Rent &amp; Utilities</span>
+</p>
+<p class="text-xs text-tertiary mt-1 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Payment confirmed
+                        </p>
+<div class="mt-3 flex items-center gap-2">
+<div class="px-2 py-0.5 bg-zinc-900 border border-zinc-800 rounded text-[10px] text-zinc-500">Utilities</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Activity Section: Yesterday -->
+<section class="space-y-4">
+<h2 class="text-xs font-bold uppercase tracking-widest text-zinc-500 px-1">Yesterday</h2>
+<div class="grid gap-3">
+<!-- Activity Item 3 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl flex items-start gap-4 hover:bg-surface-container-high transition-all cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-violet-900/30 flex items-center justify-center border border-violet-500/30">
+<span class="material-symbols-outlined text-violet-400" data-icon="group">group</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm text-zinc-400 leading-snug">
+<span class="font-bold text-fafafa">Marcus Wright</span> created the group <span class="text-violet-400">Road Trip '24</span>
+</p>
+<p class="text-xs text-zinc-500 mt-1">4 members invited</p>
+</div>
+</div>
+<!-- Activity Item 4 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl flex items-start gap-4 hover:bg-surface-container-high transition-all cursor-pointer">
+<img alt="" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="User profile photo of a bearded man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7DlG866MofY2UfzsOfpd6fO2-cfAHpuiNFWaceV3N3pS0DH1MDDPRZoEJ2rpJkor5AiynHnauhPSrbE4WIFkqiqaa7RF31KHZMUKHIGYyVObxmMR6IH6O2sBx6PIt9FUneGuNMJ2gNAKNh9kOVclduK1UbkIlh7_tb8yUa5s0KQlPJQNylLNa8CiPMAWxyVpB9iWOx6BMGNZzM4MPY9vDN7wSvfS5BWl8P2YeqoZuc6dICQkLCrP2lQaU16EL5PSfNSPUzrEbBnqi"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm text-zinc-400 leading-snug">
+<span class="font-bold text-fafafa">Jordan Smith</span> commented on <span class="text-zinc-200">Grocery Bill</span>
+</p>
+</div>
+<div class="bg-zinc-900/50 border-l-2 border-violet-500 p-2 mt-2">
+<p class="text-xs text-zinc-300 italic">"I thought we were splitting the organic milk 50/50?"</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Activity Section: This Week -->
+<section class="space-y-4">
+<h2 class="text-xs font-bold uppercase tracking-widest text-zinc-500 px-1">This Week</h2>
+<div class="grid gap-3">
+<!-- Activity Item 5 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl flex items-start gap-4 hover:bg-surface-container-high transition-all cursor-pointer">
+<img alt="" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="User profile photo of a man in glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVnfBPT_KY62A1gbkEyY6cOfqKvj5u39kSpJKOLPUQrxGBb5Is0CPSfWngmpqmlIIsiranTxYOEdCEg28i2CrCrGv4l3jvPq356wja2il_CJMtqOUev_51ywq15NhRPSiBsEUCeidcJsM5imEkVkhyGHmeedxrerBGzsfHDnI6EHeITtvCzSXQNgxFOszssosC4Q8mEJ6y-v0JiPaHrHhh_aiILt8c6PafcfE9vCWKEZR7jNAdLcm5PFRF2Vv9d3363p-T0KcxGGCb"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm text-zinc-400 leading-snug">
+<span class="font-bold text-fafafa">Liam Wilson</span> added an expense in <span class="text-zinc-200">Movie Night</span>
+</p>
+<span class="text-primary font-bold text-sm">+₹24.00</span>
+</div>
+<p class="text-xs text-zinc-500 mt-1">"IMAX Tickets - Dune 2"</p>
+<div class="flex items-center gap-4 mt-3">
+<button class="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500">
+<span class="material-symbols-outlined text-[16px]" data-icon="chat_bubble">chat_bubble</span>
+                                0 comments
+                            </button>
+</div>
+</div>
+</div>
+<!-- Activity Item 6 (Bento Style Variation) -->
+<div class="bg-gradient-to-br from-surface-container to-zinc-900 border border-outline-variant p-4 rounded-xl flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="User profile photo of a professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo9gm055u8zT1fn-NtIBilPMTe_xIuJu2gSOF96Uk8bUKz5RZxsI5gHBxNnNOGGNzyVL3jUDuk90pEFAm5tZygAzAzv8l6wzvZ094XYSYqYT8y8W-eq_uc6dMWBTlhxFvRhRC4wuL6Jdpp59Hoi3Q8aYesk0yMWiLrIhoWwSNQa-wF_GZkUmhXNDZx-twYxXAauJPOM1BQ_KOpSR2PA0xvk1Rm4JaO5pYPFx6MLTJArfpoxsAbf3g40n804a998l8yAl_0gUb4Lqo7"/>
+<div class="absolute -bottom-1 -right-1 bg-violet-400 text-zinc-950 rounded-full p-0.5 border-2 border-background">
+<span class="material-symbols-outlined text-[12px] block font-bold" data-icon="add" style="font-variation-settings: 'wght' 700;">add</span>
+</div>
+</div>
+<div>
+<p class="text-sm font-bold text-fafafa">Elena Gilbert</p>
+<p class="text-xs text-zinc-500">Joined <span class="text-zinc-300">New York Trip</span></p>
+</div>
+</div>
+<span class="material-symbols-outlined text-zinc-700 group-hover:text-violet-400 transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-zinc-950/90 backdrop-blur-md fixed bottom-0 w-full z-50 border-t border-zinc-800 md:hidden">
+<div class="flex justify-around items-center w-full px-2 py-3">
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-200 font-geist text-[11px] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-200 font-geist text-[11px] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Groups</span>
+</a>
+<a class="flex flex-col items-center justify-center text-violet-400 font-bold bg-zinc-900/50 rounded-lg py-1 px-3 active:scale-90 transition-all duration-200 font-geist text-[11px]" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-200 font-geist text-[11px] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Account</span>
+</a>
+</div>
+</nav>
+<!-- Floating Action Button (Only for top-level Activity list) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-[32px]" data-icon="add" style="font-variation-settings: 'wght' 500;">add</span>
+</button>
+</body></html>

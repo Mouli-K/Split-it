@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Obsidian Finance — Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #09090b;
+            color: #fafafa;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        /* Custom scrollbar for a developer-grade feel */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 10px;
+        }
+
+        .chart-gradient-primary {
+            background: linear-gradient(180deg, rgba(167, 139, 250, 0.1) 0%, rgba(167, 139, 250, 0) 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "outline-variant": "#27272a",
+                "on-tertiary-fixed-variant": "#047857",
+                "on-secondary-fixed": "#18181b",
+                "tertiary": "#34d399",
+                "primary": "#a78bfa",
+                "on-surface": "#fafafa",
+                "surface-container-high": "#18181b",
+                "on-primary-fixed-variant": "#5b21b6",
+                "on-primary-fixed": "#2e1065",
+                "on-tertiary-container": "#bbf7d0",
+                "surface-dim": "#0c0c0f",
+                "secondary-fixed": "#a1a1aa",
+                "on-tertiary": "#001a12",
+                "on-background": "#fafafa",
+                "on-surface-variant": "#a1a1aa",
+                "surface-container-highest": "#1e1e22",
+                "surface-tint": "#a78bfa",
+                "inverse-on-surface": "#09090b",
+                "surface-container-lowest": "#09090b",
+                "on-primary-container": "#ede9fe",
+                "surface-container-low": "#0f0f12",
+                "secondary": "#71717a",
+                "primary-container": "#7c3aed",
+                "on-tertiary-fixed": "#003318",
+                "inverse-primary": "#5b21b6",
+                "on-secondary-container": "#a1a1aa",
+                "inverse-surface": "#fafafa",
+                "tertiary-fixed-dim": "#6ee7b7",
+                "tertiary-fixed": "#bbf7d0",
+                "primary-fixed": "#ede9fe",
+                "outline": "#52525b",
+                "error-container": "#3b1111",
+                "tertiary-container": "#065f46",
+                "on-error-container": "#fca5a5",
+                "on-secondary-fixed-variant": "#3f3f46",
+                "secondary-fixed-dim": "#71717a",
+                "on-error": "#1a0000",
+                "surface-bright": "#18181b",
+                "surface": "#0c0c0f",
+                "secondary-container": "#27272a",
+                "surface-container": "#121215",
+                "background": "#09090b",
+                "on-secondary": "#09090b",
+                "primary-fixed-dim": "#c4b5fd",
+                "surface-variant": "#18181b",
+                "on-primary": "#0a0012",
+                "error": "#ef4444"
+              },
+              fontFamily: {
+                "headline": ["Geist"],
+                "body": ["Geist"],
+                "label": ["Geist"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="bg-[#09090b] text-[#fafafa] font-geist tracking-tighter font-bold fixed top-0 w-full z-50 border-b border-[#27272a] flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Modern minimalist user profile avatar photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDavRQt-ppZlDMqiHYHNWz7mE85Qrdq1bJdsFGJve8HO7sftFoQn1uKfDJ08XRQqRNnBnNm7ACCG-t8eAomZXLhUlcL6lrAI-H08uZZCMnxfSseWLMsr_QsqY-cnwzT1iKmgxOvuYeASzruOnxRESz3V8Q2xcbWHuRIYRaQkwUkClIsAT8UomDePfy32czDID-kK5JqzD0rSyHn3pMzDGZnV7-KmfU0lYJIzzO5GQt1gOqcqEwUghHZKXND0xMS54kDQ64XJgCVJyAS"/>
+</div>
+<span class="text-xl font-black text-[#a78bfa] tracking-tighter">Obsidian Finance</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#a1a1aa] hover:bg-[#18181b] transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-24 px-4 max-w-5xl mx-auto space-y-6">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-black tracking-tighter">Insights</h1>
+<p class="text-on-surface-variant text-sm mt-1">Analyzing spending patterns for May 2024</p>
+</div>
+<div class="flex bg-surface-container-high rounded-lg p-1 border border-outline-variant">
+<button class="px-4 py-1.5 text-xs font-bold bg-primary text-on-primary rounded-md">Month</button>
+<button class="px-4 py-1.5 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Quarter</button>
+<button class="px-4 py-1.5 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Year</button>
+</div>
+</section>
+<!-- Main Analytics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<!-- Spending Over Time - Large Chart Card -->
+<div class="md:col-span-8 bg-surface-container border border-outline-variant rounded-xl p-6 relative overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Spending Trends</h3>
+<p class="text-2xl font-black mt-1">₹4,281.50</p>
+</div>
+<div class="text-right">
+<span class="text-tertiary text-sm font-bold flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">arrow_downward</span>
+                            12.5%
+                        </span>
+<p class="text-on-surface-variant text-[10px] uppercase">vs last month</p>
+</div>
+</div>
+<!-- Synthetic High-Fidelity Chart SVG -->
+<div class="h-48 w-full relative">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 1000 200">
+<defs>
+<lineargradient id="chart-grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#a78bfa" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#a78bfa" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#27272a" stroke-dasharray="4" x1="0" x2="1000" y1="0" y2="0"></line>
+<line stroke="#27272a" stroke-dasharray="4" x1="0" x2="1000" y1="100" y2="100"></line>
+<line stroke="#27272a" stroke-dasharray="4" x1="0" x2="1000" y1="200" y2="200"></line>
+<!-- Area -->
+<path d="M0,180 Q100,160 200,170 T400,120 T600,140 T800,80 T1000,60 L1000,200 L0,200 Z" fill="url(#chart-grad)"></path>
+<!-- Line -->
+<path d="M0,180 Q100,160 200,170 T400,120 T600,140 T800,80 T1000,60" fill="none" stroke="#a78bfa" stroke-linecap="round" stroke-width="3"></path>
+<!-- Dots on peaks -->
+<circle cx="400" cy="120" fill="#a78bfa" r="4"></circle>
+<circle cx="800" cy="80" fill="#a78bfa" r="4"></circle>
+<circle cx="1000" cy="60" fill="#a78bfa" r="6"></circle>
+</svg>
+<!-- Chart Labels -->
+<div class="flex justify-between mt-4 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">
+<span>May 01</span>
+<span>May 10</span>
+<span>May 20</span>
+<span>May 31</span>
+</div>
+</div>
+</div>
+<!-- Debt Settlement Trend -->
+<div class="md:col-span-4 bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Debt Trend</h3>
+<p class="text-xs text-secondary mt-1">Settlement velocity this month</p>
+</div>
+<div class="my-8 flex items-end justify-around h-32 gap-2">
+<div class="w-full bg-surface-container-highest rounded-t-sm relative group h-1/2">
+<div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-on-surface text-background text-[10px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Week 1</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-sm relative group h-2/3"></div>
+<div class="w-full bg-tertiary/20 border-t-2 border-tertiary rounded-t-sm relative group h-full">
+<div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary text-[10px] font-bold px-1.5 py-0.5 rounded opacity-100 transition-opacity whitespace-nowrap">Optimal</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-sm relative group h-3/4"></div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-sm font-bold tracking-tight">4.2 days avg settle</span>
+</div>
+</div>
+<!-- Category Breakdown -->
+<div class="md:col-span-6 bg-surface-container border border-outline-variant rounded-xl p-6">
+<h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mb-6">Categories</h3>
+<div class="space-y-6">
+<!-- Category Item -->
+<div class="group cursor-default">
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-lg">restaurant</span>
+</div>
+<span class="text-sm font-bold">₹1,240.00</span>
+</div>
+<span class="text-sm font-bold">₹1,240.00</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[35%] rounded-full group-hover:brightness-110 transition-all"></div>
+</div>
+</div>
+<!-- Category Item -->
+<div class="group cursor-default">
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary text-lg">flight_takeoff</span>
+</div>
+<span class="text-sm font-bold">₹890.20</span>
+</div>
+<span class="text-sm font-bold">₹890.20</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[25%] rounded-full group-hover:brightness-110 transition-all"></div>
+</div>
+</div>
+<!-- Category Item -->
+<div class="group cursor-default">
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-secondary text-lg">electric_bolt</span>
+</div>
+<span class="text-sm font-bold">₹450.00</span>
+</div>
+<span class="text-sm font-bold">₹450.00</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[12%] rounded-full group-hover:brightness-110 transition-all"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Insights Alert Card -->
+<div class="md:col-span-6 bg-[#0c0c0f] border-2 border-primary/20 rounded-xl p-6 flex items-start gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center shrink-0 border border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h4 class="text-lg font-bold tracking-tight">AI Financial Tip</h4>
+<p class="text-sm text-on-surface-variant mt-2 leading-relaxed">
+                        You've spent <span class="text-primary font-bold">14% less</span> on Dining Out compared to last month. If you maintain this pace, you could reach your "Tokyo Trip" savings goal 2 months early.
+                    </p>
+<button class="mt-4 text-xs font-bold text-primary hover:underline flex items-center gap-1 uppercase tracking-widest">
+                        Apply Strategy
+                        <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-[#09090b] py-3 px-2 border-t border-[#27272a]">
+<a class="flex flex-col items-center justify-center text-[#a1a1aa] hover:text-[#fafafa] transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-geist text-xs font-medium mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a1a1aa] hover:text-[#fafafa] transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-geist text-xs font-medium mt-1">Groups</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a78bfa] font-bold transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-geist text-xs font-medium mt-1">Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a1a1aa] hover:text-[#fafafa] transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-geist text-xs font-medium mt-1">Account</span>
+</a>
+</nav>
+</body></html>

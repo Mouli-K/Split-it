@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Expense - Obsidian Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+        }
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #09090b;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "outline-variant": "#27272a",
+                "on-tertiary-fixed-variant": "#047857",
+                "on-secondary-fixed": "#18181b",
+                "tertiary": "#34d399",
+                "primary": "#a78bfa",
+                "on-surface": "#fafafa",
+                "surface-container-high": "#18181b",
+                "on-primary-fixed-variant": "#5b21b6",
+                "on-primary-fixed": "#2e1065",
+                "on-tertiary-container": "#bbf7d0",
+                "surface-dim": "#0c0c0f",
+                "secondary-fixed": "#a1a1aa",
+                "on-tertiary": "#001a12",
+                "on-background": "#fafafa",
+                "on-surface-variant": "#a1a1aa",
+                "surface-container-highest": "#1e1e22",
+                "surface-tint": "#a78bfa",
+                "inverse-on-surface": "#09090b",
+                "surface-container-lowest": "#09090b",
+                "on-primary-container": "#ede9fe",
+                "surface-container-low": "#0f0f12",
+                "secondary": "#71717a",
+                "primary-container": "#7c3aed",
+                "on-tertiary-fixed": "#003318",
+                "inverse-primary": "#5b21b6",
+                "on-secondary-container": "#a1a1aa",
+                "inverse-surface": "#fafafa",
+                "tertiary-fixed-dim": "#6ee7b7",
+                "tertiary-fixed": "#bbf7d0",
+                "primary-fixed": "#ede9fe",
+                "outline": "#52525b",
+                "error-container": "#3b1111",
+                "tertiary-container": "#065f46",
+                "on-error-container": "#fca5a5",
+                "on-secondary-fixed-variant": "#3f3f46",
+                "secondary-fixed-dim": "#71717a",
+                "on-error": "#1a0000",
+                "surface-bright": "#18181b",
+                "surface": "#0c0c0f",
+                "secondary-container": "#27272a",
+                "surface-container": "#121215",
+                "background": "#09090b",
+                "on-secondary": "#09090b",
+                "primary-fixed-dim": "#c4b5fd",
+                "surface-variant": "#18181b",
+                "on-primary": "#0a0012",
+                "error": "#ef4444"
+              },
+              fontFamily: {
+                "headline": ["Geist"],
+                "body": ["Geist"],
+                "label": ["Geist"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-[#09090b] flex justify-between items-center w-full px-4 h-16 docked full-width top-0 border-b border-[#27272a] z-50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" data-alt="User profile avatar circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOq8g1ks5R-r8Gop8MCFS_MgsNHOaw9ff-g-AUbRv7KUKQL-dqWAqn_LhVlROiIpRlxzAwzOTilXSxcIbCLcp7UqXMj91YI0DpuclHrrpcpUdjg4yTP_XNU7_RfgHI0FrWR0Y6f_qg6_rNnEPYnQpBA7lB_XTLgu8h7N31yDqQq4RUCv11GnquZavwOAZxmL8uAhSTsmr7BqSSZE2x93j4TFyzQ1n3JV9unVVl384yhVNW1HA_gPaTdsE6fABvp3NluWc33Q8cUmXq"/>
+</div>
+<h1 class="font-geist tracking-tighter text-[#fafafa] font-bold text-xl">Obsidian Finance</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#a1a1aa] hover:bg-[#18181b] transition-colors p-2 rounded-lg active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center px-4 py-8 w-full max-w-2xl mx-auto pb-24">
+<!-- Premium Action: Scan Receipt -->
+<div class="w-full mb-8">
+<button class="w-full group relative overflow-hidden bg-surface-container-highest border border-primary/20 rounded-xl p-6 flex flex-col items-center justify-center gap-3 transition-all hover:border-primary/50 active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-50"></div>
+<div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-3xl" data-icon="photo_camera" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+</div>
+<div class="text-center relative z-10">
+<h3 class="font-bold text-on-surface tracking-tight">Scan Receipt</h3>
+<p class="text-sm text-secondary">AI will extract amount and merchant</p>
+</div>
+<div class="absolute top-3 right-3">
+<span class="text-[10px] font-bold bg-primary text-on-primary px-2 py-0.5 rounded-full tracking-widest uppercase">Premium</span>
+</div>
+</button>
+</div>
+<!-- Expense Entry Form -->
+<form class="w-full space-y-6">
+<!-- Amount Input (Hero Input) -->
+<div class="flex flex-col items-center justify-center space-y-2 py-4">
+<label class="text-xs font-medium text-secondary tracking-widest uppercase">Amount</label>
+<div class="relative flex items-center">
+<span class="text-4xl font-light text-secondary mr-2">₹</span>
+<input class="bg-transparent border-none text-6xl font-black text-on-surface focus:ring-0 w-full text-center placeholder:text-surface-container-highest [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none" placeholder="0.00" type="number"/>
+</div>
+</div>
+<!-- Main Fields Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5 p-4 bg-surface-container rounded-lg border border-outline-variant focus-within:border-primary transition-colors">
+<label class="text-[10px] font-bold text-secondary uppercase tracking-wider">Description</label>
+<input class="bg-transparent border-none p-0 text-on-surface focus:ring-0 placeholder:text-outline text-lg font-medium" placeholder="What was it for?" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5 p-4 bg-surface-container rounded-lg border border-outline-variant focus-within:border-primary transition-colors">
+<label class="text-[10px] font-bold text-secondary uppercase tracking-wider">Date</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="calendar_today">calendar_today</span>
+<input class="bg-transparent border-none p-0 text-on-surface focus:ring-0 text-lg font-medium w-full" type="date" value="2023-11-20"/>
+</div>
+</div>
+</div>
+<!-- Selection Section -->
+<div class="space-y-4">
+<h2 class="text-xs font-bold text-secondary uppercase tracking-[0.2em] px-1">Payment Details</h2>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden">
+<!-- Paid By Selector -->
+<div class="p-4 border-b border-outline-variant flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<div>
+<p class="text-xs text-secondary font-medium">Paid by</p>
+<p class="text-on-surface font-semibold">You</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Split Options Selector -->
+<div class="p-4">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="call_split">call_split</span>
+<div>
+<p class="text-xs text-secondary font-medium">Split options</p>
+<p class="text-on-surface font-semibold">Equal</p>
+</div>
+</div>
+<!-- Split Pills -->
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-1.5 rounded-full bg-primary text-on-primary-fixed text-xs font-bold border border-primary shadow-lg shadow-primary/10 transition-all" type="button">Equal</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-secondary text-xs font-bold border border-outline-variant hover:border-outline transition-all" type="button">Percentage</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-secondary text-xs font-bold border border-outline-variant hover:border-outline transition-all" type="button">Exact amounts</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-secondary text-xs font-bold border border-outline-variant hover:border-outline transition-all" type="button">Shares</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Participants Preview -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant rounded-xl">
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full border-2 border-background bg-zinc-800 flex items-center justify-center text-[10px] font-bold">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-zinc-700 flex items-center justify-center text-[10px] font-bold">AS</div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-zinc-600 flex items-center justify-center text-[10px] font-bold">MK</div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-surface-container-highest flex items-center justify-center text-[10px] font-bold border-dashed">+2</div>
+</div>
+<button class="text-primary text-xs font-bold hover:underline" type="button">Edit Split Details</button>
+</div>
+<!-- Submit Button -->
+<div class="pt-4">
+<button class="w-full h-14 bg-primary text-on-primary-fixed font-black text-lg rounded-xl shadow-xl shadow-primary/20 active:scale-[0.97] transition-all flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined" data-icon="done_all" style="font-variation-settings: 'FILL' 0, 'wght' 700;">done_all</span>
+                    Save Expense
+                </button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-[#09090b] py-3 px-2 border-t border-[#27272a]">
+<a class="flex flex-col items-center justify-center text-[#a1a1aa] hover:text-[#fafafa] transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-geist text-xs font-medium tracking-normal mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a1a1aa] hover:text-[#fafafa] transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-geist text-xs font-medium tracking-normal mt-1">Groups</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a78bfa] font-bold transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-geist text-xs font-medium tracking-normal mt-1">Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a1a1aa] hover:text-[#fafafa] transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-geist text-xs font-medium tracking-normal mt-1">Account</span>
+</a>
+</nav>
+</body></html>

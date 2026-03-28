@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://fonts.cdnfonts.com/s/93121/Geist-Regular.woff') format('woff');
+        }
+        @font-face {
+            font-family: 'Geist';
+            font-weight: 700;
+            src: url('https://fonts.cdnfonts.com/s/93121/Geist-Bold.woff') format('woff');
+        }
+        @font-face {
+            font-family: 'Geist';
+            font-weight: 900;
+            src: url('https://fonts.cdnfonts.com/s/93121/Geist-Black.woff') format('woff');
+        }
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #09090b;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "outline-variant": "#27272a",
+                "on-tertiary-fixed-variant": "#047857",
+                "on-secondary-fixed": "#18181b",
+                "tertiary": "#34d399",
+                "primary": "#a78bfa",
+                "on-surface": "#fafafa",
+                "surface-container-high": "#18181b",
+                "on-primary-fixed-variant": "#5b21b6",
+                "on-primary-fixed": "#2e1065",
+                "on-tertiary-container": "#bbf7d0",
+                "surface-dim": "#0c0c0f",
+                "secondary-fixed": "#a1a1aa",
+                "on-tertiary": "#001a12",
+                "on-background": "#fafafa",
+                "on-surface-variant": "#a1a1aa",
+                "surface-container-highest": "#1e1e22",
+                "surface-tint": "#a78bfa",
+                "inverse-on-surface": "#09090b",
+                "surface-container-lowest": "#09090b",
+                "on-primary-container": "#ede9fe",
+                "surface-container-low": "#0f0f12",
+                "secondary": "#71717a",
+                "primary-container": "#7c3aed",
+                "on-tertiary-fixed": "#003318",
+                "inverse-primary": "#5b21b6",
+                "on-secondary-container": "#a1a1aa",
+                "inverse-surface": "#fafafa",
+                "tertiary-fixed-dim": "#6ee7b7",
+                "tertiary-fixed": "#bbf7d0",
+                "primary-fixed": "#ede9fe",
+                "outline": "#52525b",
+                "error-container": "#3b1111",
+                "tertiary-container": "#065f46",
+                "on-error-container": "#fca5a5",
+                "on-secondary-fixed-variant": "#3f3f46",
+                "secondary-fixed-dim": "#71717a",
+                "on-error": "#1a0000",
+                "surface-bright": "#18181b",
+                "surface": "#0c0c0f",
+                "secondary-container": "#27272a",
+                "surface-container": "#121215",
+                "background": "#09090b",
+                "on-secondary": "#09090b",
+                "primary-fixed-dim": "#c4b5fd",
+                "surface-variant": "#18181b",
+                "on-primary": "#0a0012",
+                "error": "#ef4444"
+              },
+              fontFamily: {
+                "headline": ["Geist"],
+                "body": ["Geist"],
+                "label": ["Geist"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<nav class="bg-[#09090b] docked full-width top-0 border-b border-[#27272a] flat no shadows flex justify-between items-center w-full px-4 h-16 fixed z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="User profile avatar close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUZrfklck9BUSgwLFs_a3jiB0F3AW50ZKLfYH3f_cKE-KyMgX8a99pbOewGQbRTuD7uYktDa1Yh800qX9Cv8SnqNFuC2FUxUvnWeWciqN2HAqXG8S5uAq2cw7kxXxwQQZTNS75AvggF3GyLb7VJttBlfKGwVyuSlXIyLR__fwnSPcrHHTdS_NT0GHjM3Innlgu-hWf9QNWee3TmCOgAS45chIZK9YYg23kXHczCgCwJKb7k5GWQs6qmaFcgvjW4tcDJw0wdpa3tzCK"/>
+</div>
+<span class="text-xl font-black text-[#a78bfa] tracking-tighter font-geist">Obsidian Finance</span>
+</div>
+<button class="text-[#a1a1aa] hover:bg-[#18181b] transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</nav>
+<!-- Main Content -->
+<main class="pt-20 px-4 max-w-5xl mx-auto space-y-8">
+<!-- Hero Balance Section -->
+<section class="mt-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Owed To You -->
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" data-icon="trending_up">trending_up</span>
+</div>
+<p class="text-secondary-fixed text-sm font-medium mb-1">You are owed</p>
+<h2 class="text-4xl font-bold text-tertiary tracking-tight">₹2,450.00</h2>
+<div class="mt-4 flex items-center gap-2 text-xs text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_upward">arrow_upward</span>
+<span>12% increase from last month</span>
+</div>
+</div>
+<!-- You Owe -->
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" data-icon="trending_down">trending_down</span>
+</div>
+<p class="text-secondary-fixed text-sm font-medium mb-1">You owe</p>
+<h2 class="text-4xl font-bold text-error tracking-tight">₹842.50</h2>
+<div class="mt-4 flex items-center gap-2 text-xs text-on-error-container">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span>3 payments due this week</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Groups Section (Asymmetric Bento Grid) -->
+<section class="space-y-4">
+<div class="flex justify-between items-end px-1">
+<div>
+<h3 class="text-xl font-bold tracking-tight">Active Groups</h3>
+<p class="text-secondary text-sm">Ongoing shared expenses</p>
+</div>
+<button class="text-primary text-sm font-bold hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<!-- Large Card: Ski Trip -->
+<div class="md:col-span-8 bg-surface-container rounded-xl border border-outline-variant p-6 flex flex-col justify-between min-h-[220px] bg-gradient-to-br from-surface-container to-surface-container-low">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary uppercase tracking-widest">Travel</span>
+<h4 class="text-2xl font-bold">Ski Trip 2024</h4>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-background bg-zinc-800 flex items-center justify-center text-[10px] font-bold">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-zinc-700 flex items-center justify-center text-[10px] font-bold">AS</div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-primary text-on-primary flex items-center justify-center text-[10px] font-bold">+4</div>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-outline-variant pt-4">
+<div>
+<p class="text-[10px] text-secondary uppercase font-bold">Total Spent</p>
+<p class="text-lg font-bold">₹4,200</p>
+</div>
+<div>
+<p class="text-[10px] text-secondary uppercase font-bold">Your Share</p>
+<p class="text-lg font-bold">₹700</p>
+</div>
+<div class="md:col-span-2 flex items-center justify-end">
+<span class="text-tertiary font-bold text-sm">You are owed ₹120</span>
+</div>
+</div>
+</div>
+<!-- Medium Card: Apartment -->
+<div class="md:col-span-4 bg-surface-container rounded-xl border border-outline-variant p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="home">home</span>
+<h4 class="text-xl font-bold">Apartment</h4>
+</div>
+<p class="text-secondary text-sm">Monthly utilities &amp; rent</p>
+</div>
+<div class="mt-4 space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Internet</span>
+<span class="font-bold">₹45.00</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Electricity</span>
+<span class="font-bold text-error">-₹12.40</span>
+</div>
+<div class="w-full bg-outline-variant h-1 rounded-full overflow-hidden mt-2">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+</div>
+</div>
+<!-- Small Card: Dinner -->
+<div class="md:col-span-4 bg-surface-container rounded-xl border border-outline-variant p-6 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="restaurant">restaurant</span>
+</div>
+<span class="text-secondary-fixed text-xs font-medium">2 days ago</span>
+</div>
+<h4 class="font-bold">Friday Dinner</h4>
+<p class="text-secondary text-sm mb-4">Settled by 4/5 people</p>
+<p class="text-tertiary font-bold">₹24.00</p>
+</div>
+<!-- Small Card: Subscriptions -->
+<div class="md:col-span-4 bg-surface-container rounded-xl border border-outline-variant p-6 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="subscriptions">subscriptions</span>
+</div>
+<span class="text-secondary-fixed text-xs font-medium">Monthly</span>
+</div>
+<h4 class="font-bold">Family Plan</h4>
+<p class="text-secondary text-sm mb-4">Netflix, Spotify, Cloud</p>
+<p class="text-on-surface font-bold">₹15.99</p>
+</div>
+<!-- Small Card: Groceries -->
+<div class="md:col-span-4 bg-surface-container rounded-xl border border-outline-variant p-6 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<span class="text-error text-xs font-bold">Overdue</span>
+</div>
+<h4 class="font-bold">Groceries</h4>
+<p class="text-secondary text-sm mb-4">Weekly restock</p>
+<p class="text-error font-bold">-₹42.15</p>
+</div>
+</div>
+</section>
+<!-- Quick Activity Mini-ledger -->
+<section class="pb-8">
+<h3 class="text-xl font-bold tracking-tight px-1 mb-4">Recent Transactions</h3>
+<div class="bg-surface-container rounded-xl border border-outline-variant divide-y divide-outline-variant">
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="receipt">receipt</span>
+</div>
+<div>
+<p class="font-bold">Whole Foods Market</p>
+<p class="text-xs text-secondary">Apartment • Paid by You</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold">₹84.20</p>
+<p class="text-[10px] text-tertiary font-bold uppercase">₹84.20</p>
+</div>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="local_gas_station">local_gas_station</span>
+</div>
+<div>
+<p class="font-bold">Shell Gas Station</p>
+<p class="text-xs text-secondary">Ski Trip 2024 • Paid by Alex</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-error">-₹22.50</p>
+<p class="text-[10px] text-secondary font-bold uppercase">-₹22.50</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center z-50 hover:scale-110 active:scale-90 transition-transform duration-200 group">
+<span class="material-symbols-outlined text-3xl font-bold" data-icon="add" style="font-variation-settings: 'FILL' 0, 'wght' 700;">add</span>
+<!-- Tooltip -->
+<span class="absolute right-16 bg-surface-container-highest text-on-surface px-3 py-1.5 rounded text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-outline-variant pointer-events-none">Add Expense</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-[#09090b] py-3 px-2 border-t border-[#27272a] fixed bottom-0 w-full z-50 border-t flat no shadows font-geist text-xs font-medium tracking-normal">
+<a class="flex flex-col items-center justify-center text-[#a78bfa] font-bold active:scale-90 transition-transform hover:text-[#fafafa]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a1a1aa] active:scale-90 transition-transform hover:text-[#fafafa]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="group">group</span>
+<span>Groups</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a1a1aa] active:scale-90 transition-transform hover:text-[#fafafa]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long">receipt_long</span>
+<span>Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a1a1aa] active:scale-90 transition-transform hover:text-[#fafafa]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span>Account</span>
+</a>
+</nav>
+</body></html>

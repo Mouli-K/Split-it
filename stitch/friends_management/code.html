@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.cdnfonts.com/css/geist" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed": "#2e1065",
+              "tertiary": "#34d399",
+              "outline": "#52525b",
+              "on-background": "#fafafa",
+              "error": "#ef4444",
+              "on-error-container": "#fca5a5",
+              "on-tertiary": "#001a12",
+              "tertiary-fixed-dim": "#6ee7b7",
+              "on-tertiary-fixed-variant": "#047857",
+              "surface-container-low": "#0f0f12",
+              "secondary-fixed-dim": "#71717a",
+              "on-primary-container": "#ede9fe",
+              "surface-variant": "#18181b",
+              "on-secondary-fixed": "#18181b",
+              "surface-container": "#121215",
+              "on-primary": "#0a0012",
+              "primary": "#a78bfa",
+              "on-surface-variant": "#a1a1aa",
+              "surface-container-high": "#18181b",
+              "secondary-container": "#27272a",
+              "on-tertiary-container": "#bbf7d0",
+              "primary-fixed-dim": "#c4b5fd",
+              "surface-bright": "#18181b",
+              "inverse-surface": "#fafafa",
+              "outline-variant": "#27272a",
+              "on-primary-fixed-variant": "#5b21b6",
+              "surface": "#0c0c0f",
+              "tertiary-fixed": "#bbf7d0",
+              "surface-container-highest": "#1e1e22",
+              "secondary": "#71717a",
+              "on-secondary": "#09090b",
+              "inverse-on-surface": "#09090b",
+              "inverse-primary": "#5b21b6",
+              "primary-fixed": "#ede9fe",
+              "on-secondary-container": "#a1a1aa",
+              "on-surface": "#fafafa",
+              "on-secondary-fixed-variant": "#3f3f46",
+              "background": "#09090b",
+              "surface-container-lowest": "#09090b",
+              "on-tertiary-fixed": "#003318",
+              "secondary-fixed": "#a1a1aa",
+              "tertiary-container": "#065f46",
+              "surface-tint": "#a78bfa",
+              "error-container": "#3b1111",
+              "primary-container": "#7c3aed",
+              "surface-dim": "#0c0c0f",
+              "on-error": "#1a0000"
+            },
+            fontFamily: {
+              "headline": ["Geist"],
+              "body": ["Geist"],
+              "label": ["Geist"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #09090b;
+            color: #fafafa;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-zinc-950 border-b border-zinc-800 docked top-0 w-full z-40">
+<div class="flex justify-between items-center px-4 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform text-violet-400">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tighter text-zinc-50 font-geist">Friends</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="active:scale-95 transition-transform text-zinc-400 hover:bg-zinc-900 p-2 rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Search Bar Sub-header -->
+<div class="px-4 py-3 sticky top-16 bg-background/80 backdrop-blur-md z-30">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-zinc-500 text-lg">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 text-on-surface placeholder-on-secondary-container transition-all" placeholder="Search by name, email or phone" type="text"/>
+</div>
+</div>
+<main class="flex-grow px-4 pb-32">
+<!-- Summary Section -->
+<div class="grid grid-cols-2 gap-3 mb-6">
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl">
+<p class="text-[10px] uppercase tracking-wider text-on-secondary-container font-bold mb-1">Owes You</p>
+<p class="text-xl font-bold text-tertiary">₹142.50</p>
+</div>
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl">
+<p class="text-[10px] uppercase tracking-wider text-on-secondary-container font-bold mb-1">You Owe</p>
+<p class="text-xl font-bold text-error">₹12.50</p>
+</div>
+</div>
+<!-- Friend List -->
+<div class="space-y-2">
+<!-- Friend Entry 1 -->
+<div class="group bg-surface-container hover:bg-surface-container-high border border-outline-variant rounded-xl p-4 flex items-center gap-4 transition-colors">
+<div class="relative">
+<img alt="Alex Rivera" class="w-12 h-12 rounded-full object-cover grayscale brightness-90 border border-outline-variant" data-alt="Portrait of a young man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNSkVsF4kCDQyQFBZVeJKXoOqADelKrRw4TnySp2CAsQxj4hJJbr2FDUxirdXKisinQJx3gc5V_wnYFxXk0MBYIJPww-7rtK0JN2vkJnh9KNvB1oLc_WNd2Sia1ybGzFL7vAV_ZQHQ75dIZrwBd1Mtd9adBo8jtfDGxnsXjj0hFesWKZwsQ5O8AiTy7deTC8dolfWGO2-EgBo0Zv7lsZrAMZIVnK3Oa0-OksEINDl79PAGXYOV_wmoIaQCvxfwYpK3X5qkW1DwoD19"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-tertiary border-2 border-background rounded-full"></div>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface truncate">Alex Rivera</h3>
+<span class="text-error font-bold text-sm">-₹12.50</span>
+</div>
+<div class="flex justify-between items-end mt-0.5">
+<p class="text-xs text-on-secondary-container truncate">Last: Dinner at The Sage Room</p>
+<span class="text-[10px] text-zinc-600">2d ago</span>
+</div>
+</div>
+</div>
+<!-- Friend Entry 2 -->
+<div class="group bg-surface-container hover:bg-surface-container-high border border-outline-variant rounded-xl p-4 flex items-center gap-4 transition-colors">
+<div class="relative">
+<img alt="Sarah Chen" class="w-12 h-12 rounded-full object-cover grayscale brightness-90 border border-outline-variant" data-alt="Portrait of a professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR1KJFnmpVnYb1Ls4GNZTUYBqsts563XVD9UrVO3LhJpSb56W0S7DeA0BV41fkv4l2cIZ4qcaeHkEWRB3YX7hVkR_LXbXAvLUc0QE8fpRrWVeXtRn1Zpopg8IEA1-AmHhe5EbgFZo7vXCLIjaSC_TbdznMBwQyTjkt50mFrtwROcr6AhZbCIHhDbaKUahragOpvwE6qU92yC_vBl7-DfR_6Au-CbJGCvVom1s6XN5gXQVHDYn6kyB_ucvT_rBUnK3y2V-2pyeExx8b"/>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface truncate">Sarah Chen</h3>
+<span class="text-tertiary font-bold text-sm">+₹45.00</span>
+</div>
+<div class="flex justify-between items-end mt-0.5">
+<p class="text-xs text-on-secondary-container truncate">Last: Shared Grocery Run</p>
+<span class="text-[10px] text-zinc-600">5h ago</span>
+</div>
+</div>
+</div>
+<!-- Friend Entry 3 -->
+<div class="group bg-surface-container hover:bg-surface-container-high border border-outline-variant rounded-xl p-4 flex items-center gap-4 transition-colors">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center border border-outline-variant">
+<span class="text-on-secondary text-lg font-bold">MK</span>
+</div>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface truncate">Marcus Knight</h3>
+<span class="text-tertiary font-bold text-sm">+₹97.50</span>
+</div>
+<div class="flex justify-between items-end mt-0.5">
+<p class="text-xs text-on-secondary-container truncate">Last: Movie Night Tickets</p>
+<span class="text-[10px] text-zinc-600">Yesterday</span>
+</div>
+</div>
+</div>
+<!-- Friend Entry 4 -->
+<div class="group bg-surface-container hover:bg-surface-container-high border border-outline-variant rounded-xl p-4 flex items-center gap-4 transition-colors">
+<div class="relative">
+<img alt="Jordan Smith" class="w-12 h-12 rounded-full object-cover grayscale brightness-90 border border-outline-variant" data-alt="Close up of a man with beard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzrtBWvsv6NRLyR7WUK5UFVC9zRvem8wS8MeG9ye8-b2g3FWQKHu6r6oBB-qnoe7YkO4JajbxFEQ9VXmfMIt23B95hhqVeHtluCwpZQugo4uzbIfgmu5XzaLEluFsqyy0dIodeQThJf2SZO0GxX37ePgGehMAHXtr5QPLV00ty6dzYPPM6bHylAkWVSVhGWpE6KqnazVdaVG7DPxic-HsRLDymz9Vm7RsOaCuBdF4ZhFSjrCUOi_OQVpIXjzsLAALzi-3nSDNSPrcF"/>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-on-surface truncate">Jordan Smith</h3>
+<span class="text-on-secondary-container font-medium text-sm">Settled</span>
+</div>
+<div class="flex justify-between items-end mt-0.5">
+<p class="text-xs text-on-secondary-container truncate">Last: Monthly Rent</p>
+<span class="text-[10px] text-zinc-600">3w ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Invite Section -->
+<div class="mt-8 mb-4 flex flex-col items-center text-center px-6">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center mb-4 border border-outline-variant">
+<span class="material-symbols-outlined text-zinc-500 text-3xl">contacts</span>
+</div>
+<h4 class="font-bold text-on-surface">Expand your network</h4>
+<p class="text-sm text-on-secondary-container mt-1 mb-6">Split bills effortlessly by inviting your friends to Obsidian Finance.</p>
+<button class="w-full py-3 px-4 bg-transparent border border-primary text-primary font-bold rounded-lg active:scale-95 transition-all hover:bg-primary/10">
+                Invite Friends
+            </button>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 active:scale-90 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="bg-zinc-950/90 backdrop-blur-md border-t border-zinc-800 fixed bottom-0 w-full z-50">
+<div class="flex justify-around items-center w-full px-2 py-3">
+<button class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="font-geist text-[11px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-violet-400 font-bold bg-zinc-900/50 rounded-lg py-1 px-3 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-geist text-[11px] font-medium">Groups</span>
+</button>
+<button class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-2xl">receipt_long</span>
+<span class="font-geist text-[11px] font-medium">Activity</span>
+</button>
+<button class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="font-geist text-[11px] font-medium">Account</span>
+</button>
+</div>
+</nav>
+</body></html>
