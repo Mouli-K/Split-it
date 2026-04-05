@@ -2,6 +2,8 @@ package com.mouli.splitit.ui.screens
 
 import android.Manifest
 import android.os.Build
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -145,6 +147,13 @@ fun SplitItApp(
             val currentRoute = backStackEntry?.destination?.route.orEmpty()
             val showBottomBar = currentRoute in mainDestinations.map { it.route }
 
+            // Close app instead of navigating between tabs
+            if (showBottomBar) {
+                BackHandler {
+                    (context as? ComponentActivity)?.finish()
+                }
+            }
+
             Scaffold(
                 modifier = Modifier.fillMaxSize(),
                 snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
@@ -205,6 +214,7 @@ fun SplitItApp(
                         composable(MainDestination.Home.route) {
                             HomeScreen(
                                 uiState = uiState,
+                                viewModel = viewModel,
                                 onOpenGroup = { groupId -> navController.navigate("group_detail/$groupId") },
                                 onAddExpense = { groupId -> navController.navigate("add_expense/$groupId") },
                             )
@@ -220,6 +230,7 @@ fun SplitItApp(
                         composable(MainDestination.Activity.route) {
                             ActivityScreen(
                                 uiState = uiState,
+                                viewModel = viewModel,
                                 onOpenGroup = { groupId -> navController.navigate("group_detail/$groupId") },
                             )
                         }
@@ -229,6 +240,7 @@ fun SplitItApp(
                         composable(MainDestination.Account.route) {
                             AccountScreen(
                                 uiState = uiState,
+                                viewModel = viewModel,
                                 themeMode = uiState.themeMode,
                                 onSelectTheme = viewModel::setThemeMode,
                                 onSignOut = viewModel::signOut,

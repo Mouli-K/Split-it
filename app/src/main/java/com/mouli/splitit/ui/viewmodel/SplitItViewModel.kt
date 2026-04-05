@@ -43,6 +43,8 @@ data class SplitItUiState(
     val insights: InsightsSnapshot = InsightsSnapshot(),
     val message: String? = null,
     val maintenanceDeletedCount: Int = 0,
+    val notificationsEnabled: Boolean = true,
+    val uiScale: Float = 1.0f,
 )
 
 class SplitItViewModel(
@@ -59,6 +61,14 @@ class SplitItViewModel(
     init {
         observeThemeMode()
         observeSession()
+    }
+
+    fun setNotificationsEnabled(enabled: Boolean) {
+        _uiState.update { it.copy(notificationsEnabled = enabled) }
+    }
+
+    fun setUiScale(scale: Float) {
+        _uiState.update { it.copy(uiScale = scale) }
     }
 
     fun observeGroupDetail(groupId: String): Flow<GroupDetailSnapshot> = appContainer.repository.observeGroupDetail(groupId)
@@ -134,12 +144,22 @@ class SplitItViewModel(
         appContainer.repository.removeMember(groupId, memberId)
     }
 
-    fun addExpense(request: ExpenseRequest, onSaved: () -> Unit) = launchResult(onSuccess = onSaved) {
+    fun addExpense(request: ExpenseRequest, onSaved: () -> Unit, onError: () -> Unit = {}) = launchResult(
+        onSuccess = onSaved,
+        onFailure = onError
+    ) {
         appContainer.repository.addExpense(request)
     }
 
-    fun updateExpense(expenseId: String, request: ExpenseRequest, onSaved: () -> Unit) = launchResult(onSuccess = onSaved) {
+    fun updateExpense(expenseId: String, request: ExpenseRequest, onSaved: () -> Unit, onError: () -> Unit = {}) = launchResult(
+        onSuccess = onSaved,
+        onFailure = onError
+    ) {
         appContainer.repository.updateExpense(expenseId, request)
+    }
+
+    fun deleteExpense(expenseId: String, onDone: () -> Unit = {}) = launchResult(onSuccess = onDone) {
+        appContainer.repository.deleteExpense(expenseId)
     }
 
     fun startDirectExpense(person: UserProfile, onReady: (String) -> Unit) {
@@ -151,7 +171,10 @@ class SplitItViewModel(
         }
     }
 
-    fun settleUp(request: SettlementRequest, onSaved: () -> Unit) = launchResult(onSuccess = onSaved) {
+    fun settleUp(request: SettlementRequest, onSaved: () -> Unit, onError: () -> Unit = {}) = launchResult(
+        onSuccess = onSaved,
+        onFailure = onError
+    ) {
         appContainer.repository.settle(request)
     }
 
@@ -262,13 +285,20 @@ class SplitItViewModel(
         }
     }
 
-    private fun launchResult(onSuccess: () -> Unit = {}, block: suspend () -> Result<Unit>) {
+    private fun launchResult(
+        onSuccess: () -> Unit = {},
+        onFailure: () -> Unit = {},
+        block: suspend () -> Result<Unit>
+    ) {
         viewModelScope.launch {
             block().fold(
                 onSuccess = {
                     onSuccess()
                 },
-                onFailure = { postMessage(it.message ?: "Something went wrong.") },
+                onFailure = { 
+                    postMessage(it.message ?: "Something went wrong.")
+                    onFailure()
+                },
             )
         }
     }

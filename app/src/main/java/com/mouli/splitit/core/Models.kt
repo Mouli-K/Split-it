@@ -129,6 +129,7 @@ data class ActivityItem(
     val timestamp: Instant,
     val accentPositive: Boolean = true,
     val groupId: String? = null,
+    val referenceId: String? = null,
 )
 
 data class FriendBalance(

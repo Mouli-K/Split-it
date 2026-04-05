@@ -81,6 +81,7 @@ interface SplitItRepository {
     suspend fun removeMember(groupId: String, memberId: String): Result<Unit>
     suspend fun addExpense(request: ExpenseRequest): Result<Unit>
     suspend fun updateExpense(expenseId: String, request: ExpenseRequest): Result<Unit>
+    suspend fun deleteExpense(expenseId: String): Result<Unit>
     suspend fun settle(request: SettlementRequest): Result<Unit>
     suspend fun savePreferredSplit(ownerId: String, split: PreferredSplit): Result<Unit>
     suspend fun runMaintenance(userId: String): Result<Int>
@@ -173,6 +174,7 @@ class FirebaseSplitItRepository(
                     timestamp = expense.timestamp,
                     accentPositive = isPositive,
                     groupId = expense.groupId,
+                    referenceId = expense.id,
                 )
             }
 
@@ -185,6 +187,7 @@ class FirebaseSplitItRepository(
                     timestamp = group.createdAt,
                     accentPositive = true,
                     groupId = group.id,
+                    referenceId = group.id,
                 )
             }
 
@@ -199,6 +202,7 @@ class FirebaseSplitItRepository(
                     timestamp = settlement.settledAt ?: settlement.createdAt,
                     accentPositive = isPositive,
                     groupId = settlement.groupId,
+                    referenceId = settlement.id,
                 )
             }
 
@@ -482,6 +486,9 @@ class FirebaseSplitItRepository(
     }
 
     override suspend fun deleteGroup(groupId: String): Result<Unit> = runCatching {
+        val groupSnapshot = groups.document(groupId).get().awaitResult()
+        val members = (groupSnapshot.get("members") as? List<*>)?.filterIsInstance<String>().orEmpty()
+
         expenses.whereEqualTo("group_id", groupId).get().awaitResult().documents.forEach {
             expenses.document(it.id).delete().awaitResult()
         }
@@ -491,6 +498,8 @@ class FirebaseSplitItRepository(
             settlements.document(it.id).delete().awaitResult()
         }
         groups.document(groupId).delete().awaitResult()
+
+        syncUserTotalBalances(members)
     }
 
     override suspend fun addMembers(groupId: String, memberIds: List<String>): Result<Unit> = runCatching {
@@ -511,30 +520,43 @@ class FirebaseSplitItRepository(
             participants = request.participants,
             input = request.splitInput,
         )
-        val document = expenses.document()
-        val receiptUrl = request.receiptBytes?.takeIf { it.isNotEmpty() }?.let { bytes ->
-            val path = "receipts/${request.groupId}/${document.id}.jpg"
+        val expenseDoc = expenses.document()
+        
+        firestore.runTransaction { transaction ->
+            // 1. Upload receipt if any (handled outside transaction since it's Storage)
+            // But we can't do async Storage inside Firestore transaction easily.
+            // So we'll keep Storage separate as it is.
+            
+            // 2. Set expense document
+            transaction.set(
+                expenseDoc,
+                mapOf(
+                    "group_id" to request.groupId,
+                    "paid_by" to request.paidBy,
+                    "amount" to request.amount.roundCurrency(),
+                    "split_mode" to request.splitInput.mode.name.lowercase(),
+                    "split_data" to splitAllocations,
+                    "split_template" to request.splitInput.values,
+                    "participants" to request.participants.distinct(),
+                    "category" to request.category.name.lowercase(),
+                    "description" to request.description,
+                    "merchant_name" to request.merchantName,
+                    "timestamp" to Timestamp(request.timestamp.epochSecond, request.timestamp.nano),
+                ),
+            )
+            
+            // 3. We can't easily sync all user balances inside here because we need to query.
+            // Firestore transactions require reads before writes.
+        }.awaitResult()
+
+        // Handle receipt separately
+        request.receiptBytes?.takeIf { it.isNotEmpty() }?.let { bytes ->
+            val path = "receipts/${request.groupId}/${expenseDoc.id}.jpg"
             val reference = storage.reference.child(path)
             reference.putBytes(bytes).awaitResult()
-            reference.downloadUrl.awaitResult().toString()
+            val url = reference.downloadUrl.awaitResult().toString()
+            expenseDoc.update("receipt_url", url).awaitResult()
         }
-
-        document.set(
-            mapOf(
-                "group_id" to request.groupId,
-                "paid_by" to request.paidBy,
-                "amount" to request.amount.roundCurrency(),
-                "split_mode" to request.splitInput.mode.name.lowercase(),
-                "split_data" to splitAllocations,
-                "split_template" to request.splitInput.values,
-                "participants" to request.participants.distinct(),
-                "category" to request.category.name.lowercase(),
-                "description" to request.description,
-                "merchant_name" to request.merchantName,
-                "timestamp" to Timestamp(request.timestamp.epochSecond, request.timestamp.nano),
-                "receipt_url" to receiptUrl,
-            ),
-        ).awaitResult()
 
         syncUserTotalBalances(request.participants + request.paidBy)
     }
@@ -546,48 +568,67 @@ class FirebaseSplitItRepository(
             input = request.splitInput,
         )
         val document = expenses.document(expenseId)
-        val existingReceiptUrl = document.get().awaitResult().getString("receipt_url")
-        val receiptUrl = request.receiptBytes?.takeIf { it.isNotEmpty() }?.let { bytes ->
+        
+        firestore.runTransaction { transaction ->
+            transaction.update(
+                document,
+                mapOf(
+                    "group_id" to request.groupId,
+                    "paid_by" to request.paidBy,
+                    "amount" to request.amount.roundCurrency(),
+                    "split_mode" to request.splitInput.mode.name.lowercase(),
+                    "split_data" to splitAllocations,
+                    "split_template" to request.splitInput.values,
+                    "participants" to request.participants.distinct(),
+                    "category" to request.category.name.lowercase(),
+                    "description" to request.description,
+                    "merchant_name" to request.merchantName,
+                    "timestamp" to Timestamp(request.timestamp.epochSecond, request.timestamp.nano),
+                ),
+            )
+        }.awaitResult()
+
+        request.receiptBytes?.takeIf { it.isNotEmpty() }?.let { bytes ->
             val path = "receipts/${request.groupId}/$expenseId.jpg"
             val reference = storage.reference.child(path)
             reference.putBytes(bytes).awaitResult()
-            reference.downloadUrl.awaitResult().toString()
-        } ?: existingReceiptUrl
-
-        document.update(
-            mapOf(
-                "group_id" to request.groupId,
-                "paid_by" to request.paidBy,
-                "amount" to request.amount.roundCurrency(),
-                "split_mode" to request.splitInput.mode.name.lowercase(),
-                "split_data" to splitAllocations,
-                "split_template" to request.splitInput.values,
-                "participants" to request.participants.distinct(),
-                "category" to request.category.name.lowercase(),
-                "description" to request.description,
-                "merchant_name" to request.merchantName,
-                "timestamp" to Timestamp(request.timestamp.epochSecond, request.timestamp.nano),
-                "receipt_url" to receiptUrl,
-            ),
-        ).awaitResult()
+            val url = reference.downloadUrl.awaitResult().toString()
+            document.update("receipt_url", url).awaitResult()
+        }
 
         syncUserTotalBalances(request.participants + request.paidBy)
     }
 
+    override suspend fun deleteExpense(expenseId: String): Result<Unit> = runCatching {
+        val document = expenses.document(expenseId)
+        val snapshot = document.get().awaitResult()
+        val participants = (snapshot.get("participants") as? List<*>)?.filterIsInstance<String>().orEmpty()
+        val payer = snapshot.getString("paid_by") ?: ""
+        val receiptUrl = snapshot.getString("receipt_url")
+
+        if (!receiptUrl.isNullOrBlank()) deleteStorageFile(receiptUrl)
+        document.delete().awaitResult()
+
+        syncUserTotalBalances((participants + payer).distinct())
+    }
+
     override suspend fun settle(request: SettlementRequest): Result<Unit> = runCatching {
         val document = settlements.document()
-        document.set(
-            mapOf(
-                "group_id" to request.groupId,
-                "payer" to request.payer,
-                "payee" to request.payee,
-                "amount" to request.amount.roundCurrency(),
-                "is_settled" to true,
-                "settled_at" to Timestamp(request.settledAt.epochSecond, request.settledAt.nano),
-                "created_at" to Timestamp.now(),
-                "payment_method" to request.method.name.lowercase(),
-            ),
-        ).awaitResult()
+        firestore.runTransaction { transaction ->
+            transaction.set(
+                document,
+                mapOf(
+                    "group_id" to request.groupId,
+                    "payer" to request.payer,
+                    "payee" to request.payee,
+                    "amount" to request.amount.roundCurrency(),
+                    "is_settled" to true,
+                    "settled_at" to Timestamp(request.settledAt.epochSecond, request.settledAt.nano),
+                    "created_at" to Timestamp.now(),
+                    "payment_method" to request.method.name.lowercase(),
+                ),
+            )
+        }.awaitResult()
 
         syncUserTotalBalances(listOf(request.payer, request.payee))
     }
@@ -634,8 +675,13 @@ class FirebaseSplitItRepository(
     }
 
     private fun observeUserExpenses(userId: String): Flow<List<Expense>> =
-        queryFlow(expenses.whereArrayContains("participants", userId)).map { snapshots ->
-            snapshots.mapNotNull { it.toExpense() }
+        combine(
+            queryFlow(expenses.whereArrayContains("participants", userId)),
+            queryFlow(expenses.whereEqualTo("paid_by", userId))
+        ) { byParticipant, byPayer ->
+            (byParticipant + byPayer)
+                .distinctBy { it.id }
+                .mapNotNull { it.toExpense() }
                 .sortedByDescending { it.timestamp }
         }
 
@@ -708,7 +754,10 @@ class FirebaseSplitItRepository(
 
     private suspend fun syncUserTotalBalances(userIds: List<String>) {
         userIds.distinct().forEach { userId ->
-            val expenseSnapshots = expenses.whereArrayContains("participants", userId).get().awaitResult().documents
+            val byParticipant = expenses.whereArrayContains("participants", userId).get().awaitResult().documents
+            val byPayer = expenses.whereEqualTo("paid_by", userId).get().awaitResult().documents
+            val expenseSnapshots = (byParticipant + byPayer).distinctBy { it.id }
+
             val settlementSnapshots = settlements.whereEqualTo("payer", userId).get().awaitResult().documents +
                 settlements.whereEqualTo("payee", userId).get().awaitResult().documents
 
@@ -976,6 +1025,7 @@ class NoOpSplitItRepository : SplitItRepository {
     override suspend fun removeMember(groupId: String, memberId: String): Result<Unit> = disabledResult()
     override suspend fun addExpense(request: ExpenseRequest): Result<Unit> = disabledResult()
     override suspend fun updateExpense(expenseId: String, request: ExpenseRequest): Result<Unit> = disabledResult()
+    override suspend fun deleteExpense(expenseId: String): Result<Unit> = disabledResult()
     override suspend fun settle(request: SettlementRequest): Result<Unit> = disabledResult()
     override suspend fun savePreferredSplit(ownerId: String, split: PreferredSplit): Result<Unit> = disabledResult()
     override suspend fun runMaintenance(userId: String): Result<Int> = Result.success(0)

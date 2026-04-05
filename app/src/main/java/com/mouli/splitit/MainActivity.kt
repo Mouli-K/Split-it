@@ -23,7 +23,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
-            SplitItTheme(themeMode = uiState.themeMode) {
+            SplitItTheme(
+                themeMode = uiState.themeMode,
+                uiScale = uiState.uiScale
+            ) {
                 SplitItApp(
                     viewModel = viewModel,
                     googleCredentialClient = GoogleCredentialClient(),
